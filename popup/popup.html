@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>cv-hub</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Extension</p>
+          <h1>cv-hub</h1>
+        </div>
+        <span class="pill">Drag & Drop</span>
+      </header>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Groups</h2>
+          <button id="openGroupModalBtn" class="icon-btn" aria-label="Add group">+</button>
+        </div>
+        <div id="groupTabs" class="group-tabs"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2 id="itemsTitle">Items</h2>
+          <div class="panel-actions">
+            <button id="openItemModalBtn" class="icon-btn" aria-label="Add item">+</button>
+            <button id="editGroupBtn" class="ghost-btn">Edit group</button>
+            <button id="deleteGroupBtn" class="ghost-btn danger">Delete</button>
+          </div>
+        </div>
+        <ul id="itemsList" class="items-list"></ul>
+      </section>
+    </main>
+
+    <div id="groupModal" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-card">
+        <header class="modal-header">
+          <h3 id="groupModalTitle">New Group</h3>
+          <button class="icon-btn" id="closeGroupModalBtn" aria-label="Close">x</button>
+        </header>
+        <div class="modal-body">
+          <label for="groupModalName">Name</label>
+          <input id="groupModalName" type="text" placeholder="Group name" />
+          <label for="groupModalColor">Color</label>
+          <input id="groupModalColor" type="color" value="#2563eb" />
+        </div>
+        <footer class="modal-footer">
+          <button id="saveGroupBtn" class="btn primary">Save</button>
+          <button id="cancelGroupBtn" class="btn ghost">Cancel</button>
+        </footer>
+      </div>
+    </div>
+
+    <div id="itemModal" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-card">
+        <header class="modal-header">
+          <h3 id="itemModalTitle">Add new item</h3>
+          <button class="icon-btn" id="closeItemModalBtn" aria-label="Close">x</button>
+        </header>
+        <div class="modal-body">
+          <label for="itemType">Type</label>
+          <select id="itemType">
+            <option value="text">Text</option>
+            <option value="img">Image</option>
+          </select>
+
+          <label for="itemName">Name</label>
+          <input id="itemName" type="text" placeholder="Name" />
+
+          <div id="textValueWrap">
+            <label for="itemValue">Description</label>
+            <textarea id="itemValue" rows="3" placeholder="Value"></textarea>
+          </div>
+
+          <div id="imgValueWrap" class="hidden">
+            <label for="itemImage">Choose image from PC</label>
+            <input id="itemImage" type="file" accept="image/*" />
+            <p id="imgHint" class="hint">No image selected</p>
+          </div>
+        </div>
+        <footer class="modal-footer">
+          <button id="saveItemBtn" class="btn primary">Save</button>
+          <button id="cancelItemBtn" class="btn ghost">Cancel</button>
+        </footer>
+      </div>
+    </div>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

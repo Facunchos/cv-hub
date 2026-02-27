@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "cv-hub",
+  "description": "Drag & drop personal snippets (text and images) into web forms.",
+  "version": "1.0.0",
+  "permissions": ["storage"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background/index.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "cv-hub"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": [
+        "content/state.js",
+        "content/styles.js",
+        "content/panel.js",
+        "content/render.js",
+        "content/drop.js",
+        "content/init.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
